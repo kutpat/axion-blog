@@ -1,0 +1,78 @@
+---
+import { siReddit, siTelegram, siWhatsapp, siX } from "simple-icons";
+import { EVENT } from "../lib/site.ts";
+
+/**
+ * Share links that are plain links: no third-party script, no tracking pixel,
+ * nothing for the CSP to allow. Copying the address is the one button, run by
+ * /post.js.
+ */
+interface Props {
+  url: string;
+  title: string;
+  layout: "column" | "row";
+}
+
+const { url, title, layout } = Astro.props;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+
+const networks = [
+  { id: "x", label: "Share on X", icon: siX.path, href: `https://x.com/intent/post?url=${u}&text=${t}` },
+  {
+    id: "telegram",
+    label: "Share on Telegram",
+    icon: siTelegram.path,
+    href: `https://t.me/share/url?url=${u}&text=${t}`,
+  },
+  {
+    id: "reddit",
+    label: "Share on Reddit",
+    icon: siReddit.path,
+    href: `https://www.reddit.com/submit?url=${u}&title=${t}`,
+  },
+  {
+    id: "whatsapp",
+    label: "Share on WhatsApp",
+    icon: siWhatsapp.path,
+    href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
+  },
+];
+---
+
+<div class={`share share-${layout}`}>
+  {layout === "row" ? <span class="share-label">Share</span> : null}
+  {
+    networks.map((network) => (
+      <a
+        class="share-btn"
+        href={network.href}
+        target="_blank"
+        rel="noopener"
+        aria-label={network.label}
+        title={network.label}
+        data-umami-event={EVENT.share}
+        data-umami-event-network={network.id}
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d={network.icon} fill="currentColor" />
+        </svg>
+      </a>
+    ))
+  }
+  <button
+    class="share-btn"
+    type="button"
+    data-copy-link
+    aria-label="Copy the link to this post"
+    title="Copy link"
+    data-umami-event={EVENT.share}
+    data-umami-event-network="copy"
+  >
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"></path>
+      <path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"></path>
+    </svg>
+    <span class="share-copied" data-copied hidden>Copied</span>
+  </button>
+</div>

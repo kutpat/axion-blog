@@ -51,7 +51,10 @@ const RESERVED = new Set([
   "version.txt",
   "404",
   "a.js",
+  "post.js",
   "brand",
+  "category",
+  "cover",
   "_astro",
 ]);
 

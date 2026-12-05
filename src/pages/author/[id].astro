@@ -1,6 +1,7 @@
 ---
-import { Image } from "astro:assets";
 import { type CollectionEntry, getCollection, render } from "astro:content";
+import Avatar from "../../components/Avatar.astro";
+import JoinBand from "../../components/JoinBand.astro";
 import PostCard from "../../components/PostCard.astro";
 import Base from "../../layouts/Base.astro";
 import { type Post, visiblePosts } from "../../lib/posts.ts";
@@ -27,37 +28,31 @@ const description = `Posts by ${author.data.name} on the Axion blog.`;
 ---
 
 <Base title={author.data.name} description={description} path={`/author/${author.id}/`} image="/og/index.png" imageAlt="Axion blog">
-  <div class="page-head">
-    <p class="eyebrow"><span class="accent">Author</span>{author.data.role ? ` · ${author.data.role}` : ""}</p>
-    <div class="author-card">
-      {author.data.avatar ? <Image src={author.data.avatar} alt="" width={56} height={56} /> : null}
-      <div>
-        <h1>{author.data.name}</h1>
-      </div>
-    </div>
-    <div class="prose">
-      <Content />
+  <header class="blog-hero author-hero">
+    <Avatar author={author} size={72} />
+    <div>
+      <p class="eyebrow"><span class="accent">Author</span>{author.data.role ? ` · ${author.data.role}` : ""}</p>
+      <h1>{author.data.name}</h1>
+      <div class="lede author-bio"><Content /></div>
       {
         author.data.links.length > 0 ? (
-          <p>
-            {author.data.links.map((link, i) => (
-              <>
-                {i > 0 ? " · " : ""}
-                <a href={link.url} rel="noopener">
-                  {link.label}
-                </a>
-              </>
+          <p class="author-links">
+            {author.data.links.map((link) => (
+              <a class="chip" href={link.url} rel="noopener">
+                {link.label}
+              </a>
             ))}
           </p>
         ) : null
       }
     </div>
-  </div>
-  <ul class="post-list">
+  </header>
+  <div class="tiles">
     {
       posts.map((post) => (
-        <PostCard post={post} />
+        <PostCard post={post} variant="tile" />
       ))
     }
-  </ul>
+  </div>
+  <JoinBand placement={`author-${author.id}`} />
 </Base>

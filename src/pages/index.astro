@@ -1,10 +1,16 @@
 ---
+import Bento from "../components/Bento.astro";
+import CategoryChips from "../components/CategoryChips.astro";
+import JoinBand from "../components/JoinBand.astro";
 import PostCard from "../components/PostCard.astro";
 import Base from "../layouts/Base.astro";
-import { visiblePosts } from "../lib/posts.ts";
+import { inGroupsOfFour, visiblePosts } from "../lib/posts.ts";
 import { blogJsonLd } from "../lib/structured-data.ts";
 
 const posts = await visiblePosts();
+const groups = inGroupsOfFour(posts);
+const picks = posts.filter((post) => post.data.pick).slice(0, 4);
+const available = [...new Set(posts.map((post) => post.data.category))];
 const description =
   "Trade breakdowns, results, guides and news from the Axion crypto trading community, with the sources for every claim.";
 ---
@@ -18,23 +24,38 @@ const description =
   imageAlt="Axion blog"
   jsonLd={blogJsonLd()}
 >
-  <div class="page-head">
+  <header class="blog-hero">
     <p class="eyebrow"><span class="accent">Axion blog</span></p>
     <h1>Notes from the Axion desk</h1>
     <p class="lede">
-      Trade breakdowns, results, guides and news. Every post lists its sources, and every figure comes from the public
-      ledger with its losses included.
+      Trade breakdowns, results, guides and news from Axion's analysts and team. Every post lists the sources it was
+      checked against.
     </p>
-  </div>
+    <CategoryChips active="all" available={available} />
+  </header>
+
   {
     posts.length > 0 ? (
-      <ul class="post-list">
-        {posts.map((post) => (
-          <PostCard post={post} />
-        ))}
-      </ul>
+      groups.map((group, i) => <Bento group={group} flip={i % 2 === 1} />)
     ) : (
       <p class="empty">Nothing published yet.</p>
     )
   }
+
+  {
+    picks.length > 0 ? (
+      <section class="section" aria-labelledby="picks">
+        <h2 class="section-title" id="picks">
+          Start here
+        </h2>
+        <div class="tiles">
+          {picks.map((post) => (
+            <PostCard post={post} variant="tile" headingLevel={3} />
+          ))}
+        </div>
+      </section>
+    ) : null
+  }
+
+  <JoinBand placement="front-page" />
 </Base>

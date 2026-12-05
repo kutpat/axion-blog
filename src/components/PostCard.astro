@@ -2,23 +2,53 @@
 import { getEntry } from "astro:content";
 import { type Post, readingMinutes } from "../lib/posts.ts";
 import { CATEGORY_LABEL, formatDate, href } from "../lib/site.ts";
+import Avatar from "./Avatar.astro";
+import PostCover from "./PostCover.astro";
 
+/**
+ * Three shapes of the same card:
+ *   feature  the large shaded card in the front page grid, cover on top
+ *   compact  the small text entries beside it
+ *   tile     cover above a title, for "More from the blog" and the picks
+ */
 interface Props {
   post: Post;
+  variant: "feature" | "compact" | "tile";
+  headingLevel?: 2 | 3;
 }
 
-const { post } = Astro.props;
+const { post, variant, headingLevel = 2 } = Astro.props;
 const author = await getEntry(post.data.author);
+const Heading = headingLevel === 2 ? "h2" : "h3";
+const link = href(`/${post.id}/`);
 ---
 
-<li>
-  <a class="post-card" href={href(`/${post.id}/`)}>
-    <p class="eyebrow">
-      <span class="accent">{CATEGORY_LABEL[post.data.category]}</span> · {formatDate(post.data.date)}
-      {post.data.draft ? " · Draft" : ""}
+<article class={`card card-${variant}`}>
+  {
+    variant !== "compact" ? (
+      <a class="card-cover" href={link} tabindex="-1" aria-hidden="true">
+        <PostCover
+          post={post}
+          sizes={variant === "feature" ? "(max-width: 900px) 100vw, 640px" : "(max-width: 700px) 100vw, 360px"}
+        />
+      </a>
+    ) : null
+  }
+  <div class="card-body">
+    <p class="card-meta">
+      <span class="chip chip-static">{CATEGORY_LABEL[post.data.category]}</span>
+      <span>{formatDate(post.data.date)}</span>
+      <span aria-hidden="true">·</span>
+      <span>{readingMinutes(post)} min read</span>
+      {post.data.draft ? <span class="card-draft">Draft</span> : null}
     </p>
-    <h2>{post.data.title}</h2>
-    <p>{post.data.description}</p>
-    <div class="meta">{author?.data.name ?? "Axion"} · {readingMinutes(post)} min read</div>
-  </a>
-</li>
+    <Heading class="card-title">
+      <a href={link}>{post.data.title}</a>
+    </Heading>
+    {variant !== "compact" ? <p class="card-excerpt">{post.data.description}</p> : null}
+    <p class="card-author">
+      <Avatar author={author} size={variant === "feature" ? 32 : 24} />
+      <span>{author?.data.name ?? "Axion"}</span>
+    </p>
+  </div>
+</article>
