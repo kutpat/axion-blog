@@ -24,7 +24,7 @@ Follow `docs/workflow.md`, section "Reviewing a pull request". In short:
    `pnpm dev`), at desktop, 375px and 320px wide.
 7. **Verdict for kutpat**, short: publish, or the list of changes needed, each
    with the line and the reason.
-8. On kutpat's "publish": squash merge (`gh pr merge <n> --squash`), then
+8. On kutpat's "publish": squash merge with the admin bypass (`gh pr merge <n> --squash --admin`; the ruleset refuses any other merge), then
    publish a release (a new post bumps the minor version, a fix the patch),
    then follow "Publishing" in `docs/workflow.md` to verify it live.
    On "changes": post them as one review comment on the pull request.

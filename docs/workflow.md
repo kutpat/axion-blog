@@ -114,8 +114,11 @@ each comment.
 
 ## Publishing (kutpat)
 
-1. Squash merge the pull request. Its title becomes the commit subject on main,
-   so it should be short and plain.
+1. Squash merge the pull request with the admin bypass:
+   `gh pr merge <n> --squash --admin`, or tick "bypass rules" in GitHub. The
+   main ruleset refuses every merge that does not use it, which is what stops
+   anyone else from merging. The title becomes the commit subject on main, so
+   it should be short and plain.
 2. Publish a GitHub Release from main: a new post bumps the minor version
    (v1.3.0), a correction the patch (v1.3.1). The release notes list the posts
    by title.
