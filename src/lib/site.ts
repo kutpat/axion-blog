@@ -29,7 +29,7 @@ export const IDENTITY_LINE = "© 2026 Axion Trading";
  * production hostname, so previews and local builds never report.
  */
 export const UMAMI = {
-  websiteId: "",
+  websiteId: "28ace505-0f8a-4148-a758-7a321f4a0b3f",
   src: "https://stats.axioncrypto.net/script.js",
   domain: "blog.axioncrypto.net",
 } as const;
