@@ -1,0 +1,43 @@
+---
+import PostCard from "../../components/PostCard.astro";
+import Base from "../../layouts/Base.astro";
+import { type Post, visiblePosts } from "../../lib/posts.ts";
+
+export async function getStaticPaths() {
+  const posts = await visiblePosts();
+  const tags = new Map<string, Post[]>();
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      tags.set(tag, [...(tags.get(tag) ?? []), post]);
+    }
+  }
+  return [...tags].map(([tag, tagged]) => ({ params: { tag }, props: { posts: tagged } }));
+}
+
+interface Props {
+  posts: Post[];
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<Base
+  title={`Posts tagged ${tag}`}
+  description={`Every Axion blog post tagged ${tag}.`}
+  path={`/tag/${tag}/`}
+  image="/og/index.png"
+  imageAlt="Axion blog"
+>
+  <div class="page-head">
+    <p class="eyebrow"><span class="accent">Tag</span></p>
+    <h1>{tag}</h1>
+  </div>
+  <ul class="post-list">
+    {
+      posts.map((post) => (
+        <PostCard post={post} />
+      ))
+    }
+  </ul>
+</Base>

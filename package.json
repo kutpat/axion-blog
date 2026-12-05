@@ -1,0 +1,54 @@
+{
+  "name": "axion-blog",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "new-post": "node tools/new-post.ts",
+    "figures": "node tools/figures.ts",
+    "check": "astro check && node tools/check-writing.ts && node tools/check-images.ts && astro build && node tools/check-links.ts",
+    "check:writing": "node tools/check-writing.ts",
+    "check:images": "node tools/check-images.ts",
+    "check:links": "node tools/check-links.ts",
+    "fix:images": "node tools/fix-images.ts",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "prepare": "simple-git-hooks"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "node tools/precommit.ts"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/schibsted-grotesk": "^5.3.0",
+    "astro": "7.4.14",
+    "exif-reader": "^2.0.3",
+    "remark-directive": "^4.0.0",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6",
+    "unist-util-visit": "^5.2.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^6.0.3"
+  }
+}

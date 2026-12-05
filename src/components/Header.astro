@@ -1,0 +1,25 @@
+---
+import { BLOG_INVITE, EVENT, HEADER_LINKS, href, WEBSITE_URL } from "../lib/site.ts";
+---
+
+<header class="site-header">
+  <nav aria-label="Main">
+    <a class="brand" href={`${WEBSITE_URL}/`} aria-label="Axion, home">
+      <img src={href("/brand/axion-mark.svg")} alt="" width="26" height="26" />
+      <span class="brand-word">AXION</span>
+    </a>
+    <a class="brand-section" href={href("/")}>Blog</a>
+    <div class="nav-links">
+      {
+        HEADER_LINKS.map((link) => (
+          <a href={link.href} data-umami-event={EVENT.website} data-umami-event-target={link.label}>
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+    <a class="join" href={BLOG_INVITE} data-umami-event={EVENT.join} data-umami-event-placement="header">
+      Join free
+    </a>
+  </nav>
+</header>

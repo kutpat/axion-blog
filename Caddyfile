@@ -1,0 +1,47 @@
+# The blog's own file server, inside its container.
+#
+# TLS, compression and HSTS belong to the shared edge in front of it. The
+# security headers belong here, with the site that depends on them, as the
+# website's belong to next.config.ts. Two CSP headers are enforced as their
+# intersection, so the edge must never add one.
+{
+	admin off
+	auto_https off
+	persist_config off
+	log {
+		level WARN
+	}
+}
+
+:8080 {
+	root * /srv
+
+	# For the container healthcheck and the edge. Not a page.
+	respond /healthz 200
+
+	header {
+		# No inline script anywhere on the blog, so none is allowed. The only
+		# outside origin is Axion's own analytics.
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://stats.axioncrypto.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://stats.axioncrypto.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		-Server
+	}
+
+	# Fingerprinted assets never change under the same name.
+	@assets path /_astro/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# Everything else is checked on every visit, so a release shows at once.
+	@pages not path /_astro/*
+	header @pages Cache-Control "public, max-age=0, must-revalidate"
+
+	file_server
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}

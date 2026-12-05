@@ -1,0 +1,112 @@
+name: Release
+
+# Publishing a GitHub Release deploys the blog, as in every Axion repository.
+#
+# Three locks keep this to the owner:
+#   1. Only kutpat can create v* tags (tag ruleset), so only kutpat can publish
+#      a new release.
+#   2. The production environment only admits v* tags, so a workflow on any
+#      branch cannot read the deploy key.
+#   3. This job runs only when kutpat both published the release and started
+#      the run. A collaborator who publishes a release on an old tag, or re-runs
+#      an old deploy, gets a skipped job instead of a rollback.
+#
+# The deploy key can do one thing on the server: switch which blog image runs.
+# A green run here is checked through the public edge, not only on the host.
+
+on:
+  release:
+    types: [published]
+
+concurrency:
+  group: release-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    name: Build and deploy
+    if: github.actor == 'kutpat' && github.triggering_actor == 'kutpat'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+      IMAGE: ghcr.io/kutpat/axion-blog
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Built from the tag itself, here, and deployed by digest: the server runs
+      # exactly what this job built, whatever is later pushed under the same tag.
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          tags: ${{ env.IMAGE }}:${{ env.TAG }}
+          build-args: |
+            BUILD_TAG=${{ env.TAG }}
+
+      - name: Deploy
+        env:
+          DEPLOY_KEY: ${{ secrets.BLOG_DEPLOY_KEY }}
+          HOST: ${{ secrets.VPS_HOST }}
+          HOST_KEY: ${{ secrets.VPS_HOST_KEY }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          # The host key is pinned, not fetched: a first-contact scan would
+          # trust whatever answered.
+          printf '%s %s\n' "$HOST" "$HOST_KEY" > ~/.ssh/known_hosts
+          # The registry token goes over stdin and expires with this run.
+          printf '%s\n%s\n' "$GHCR_USER" "$GHCR_TOKEN" \
+            | ssh -i ~/.ssh/deploy -o BatchMode=yes -o IdentitiesOnly=yes "root@$HOST" "deploy $DIGEST"
+
+      - name: Verify through the edge
+        run: |
+          live=""
+          for _ in $(seq 1 30); do
+            live=$(curl -fsS https://blog.axioncrypto.net/version.txt 2>/dev/null | tr -d '[:space:]' || true)
+            [ "$live" = "$TAG" ] && break
+            sleep 4
+          done
+          if [ "$live" != "$TAG" ]; then
+            echo "::error::blog.axioncrypto.net serves '${live:-nothing}', not $TAG. Roll back with: ssh root@<host> rollback (deploy key)"
+            exit 1
+          fi
+          echo "Live: $live"
+          fail=0
+          for url in $(curl -fsS https://blog.axioncrypto.net/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//'); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+            echo "$code $url"
+            [ "$code" = "200" ] || fail=1
+          done
+          exit $fail
+
+      # Bing's index feeds ChatGPT search, which already sends the website more
+      # visitors than Google. IndexNow tells it about every page at once.
+      - name: Tell search engines (IndexNow)
+        continue-on-error: true
+        run: |
+          key=$(basename public/*.txt .txt | grep -E '^[0-9a-f]{32}$' | head -1)
+          urls=$(curl -fsS https://blog.axioncrypto.net/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s .)
+          jq -n --arg key "$key" --argjson urls "$urls" \
+            '{host: "blog.axioncrypto.net", key: $key, keyLocation: ("https://blog.axioncrypto.net/" + $key + ".txt"), urlList: $urls}' \
+            | curl -sS -o /dev/null -w 'IndexNow answered %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+                -H 'Content-Type: application/json; charset=utf-8' --data-binary @-

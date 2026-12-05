@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import PostCard from "../../components/PostCard.astro";
+import Base from "../../layouts/Base.astro";
+import { type Post, visiblePosts } from "../../lib/posts.ts";
+
+export async function getStaticPaths() {
+  const [authors, posts] = await Promise.all([getCollection("authors"), visiblePosts()]);
+  return authors
+    .map((author) => ({
+      author,
+      written: posts.filter((post) => post.data.author.id === author.id),
+    }))
+    .filter(({ written }) => written.length > 0)
+    .map(({ author, written }) => ({ params: { id: author.id }, props: { author, posts: written } }));
+}
+
+interface Props {
+  author: CollectionEntry<"authors">;
+  posts: Post[];
+}
+
+const { author, posts } = Astro.props;
+const { Content } = await render(author);
+const description = `Posts by ${author.data.name} on the Axion blog.`;
+---
+
+<Base title={author.data.name} description={description} path={`/author/${author.id}/`} image="/og/index.png" imageAlt="Axion blog">
+  <div class="page-head">
+    <p class="eyebrow"><span class="accent">Author</span>{author.data.role ? ` · ${author.data.role}` : ""}</p>
+    <div class="author-card">
+      {author.data.avatar ? <Image src={author.data.avatar} alt="" width={56} height={56} /> : null}
+      <div>
+        <h1>{author.data.name}</h1>
+      </div>
+    </div>
+    <div class="prose">
+      <Content />
+      {
+        author.data.links.length > 0 ? (
+          <p>
+            {author.data.links.map((link, i) => (
+              <>
+                {i > 0 ? " · " : ""}
+                <a href={link.url} rel="noopener">
+                  {link.label}
+                </a>
+              </>
+            ))}
+          </p>
+        ) : null
+      }
+    </div>
+  </div>
+  <ul class="post-list">
+    {
+      posts.map((post) => (
+        <PostCard post={post} />
+      ))
+    }
+  </ul>
+</Base>

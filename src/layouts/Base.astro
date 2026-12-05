@@ -1,0 +1,82 @@
+---
+import "@fontsource/schibsted-grotesk/latin-400.css";
+import "@fontsource/schibsted-grotesk/latin-500.css";
+import "@fontsource/schibsted-grotesk/latin-700.css";
+import "@fontsource/schibsted-grotesk/latin-800.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { absolute, href, PREVIEW, PREVIEW_PR, UMAMI } from "../lib/site.ts";
+
+interface Props {
+  /** The page's own title. The site name is added after it. */
+  title: string;
+  description: string;
+  /** The page's path on blog.axioncrypto.net, for the canonical link. */
+  path: string;
+  /** Path of the share card, e.g. /og/index.png */
+  image: string;
+  imageAlt: string;
+  type?: "website" | "article";
+  /** Structured data for this page. */
+  jsonLd?: unknown;
+  /** Home page: the title stands alone. */
+  bareTitle?: boolean;
+}
+
+const { title, description, path, image, imageAlt, type = "website", jsonLd, bareTitle = false } = Astro.props;
+const fullTitle = bareTitle ? title : `${title} · Axion blog`;
+const canonical = absolute(path);
+const imageUrl = absolute(image);
+const analytics = !PREVIEW && UMAMI.websiteId !== "";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {PREVIEW ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
+    <meta name="theme-color" content="#07090B" />
+    <link rel="icon" href={href("/brand/favicon.ico")} sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href={href("/brand/icon-32.png")} />
+    <link rel="apple-touch-icon" href={href("/brand/apple-touch-icon.png")} />
+    <link rel="alternate" type="application/rss+xml" title="Axion blog" href={absolute("/rss.xml")} />
+    <meta property="og:site_name" content="Axion blog" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content="en" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd ? <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} /> : null}
+    {analytics ? <script is:inline defer src={href("/a.js")} data-website-id={UMAMI.websiteId} /> : null}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    {
+      PREVIEW ? (
+        <div class="preview-bar">
+          Preview{PREVIEW_PR ? ` of pull request #${PREVIEW_PR}` : ""}. Not published, not indexed. Drafts and future posts
+          are shown.
+        </div>
+      ) : import.meta.env.DEV ? (
+        <div class="preview-bar">Local preview. Drafts and future posts are shown here and nowhere else.</div>
+      ) : null
+    }
+    <Header />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

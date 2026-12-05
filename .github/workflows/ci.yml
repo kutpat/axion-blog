@@ -1,0 +1,63 @@
+name: CI
+
+# Every pull request and every push to main. The "check" job is required by
+# the main ruleset, so nothing merges until it is green.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+        env:
+          SKIP_SIMPLE_GIT_HOOKS: "1"
+
+      # Says plainly when a pull request changes more than posts. Never fails.
+      - name: Scope
+        if: github.event_name == 'pull_request'
+        run: node tools/scope.ts
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+
+      - name: Code style
+        run: pnpm lint
+
+      - name: Types and post schema
+        run: pnpm astro check
+
+      - name: Writing and claims
+        run: pnpm check:writing
+
+      - name: Pictures
+        run: pnpm check:images
+
+      - name: Build
+        run: pnpm build
+
+      - name: Links
+        run: pnpm check:links

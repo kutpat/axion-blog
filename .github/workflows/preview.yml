@@ -1,0 +1,59 @@
+name: Preview
+
+# Every pull request from a branch of this repository gets a preview at
+# https://kutpat.github.io/axion-blog/pr-preview/pr-<number>/, with drafts shown
+# and every page marked noindex. Closing the pull request removes it.
+#
+# A pull request from a fork gets no preview: its token cannot write here, by
+# design. Review those locally.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+concurrency:
+  group: preview-${{ github.event.number }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - if: github.event.action != 'closed'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - if: github.event.action != 'closed'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - if: github.event.action != 'closed'
+        name: Build the preview
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+        env:
+          SKIP_SIMPLE_GIT_HOOKS: "1"
+          PREVIEW: "1"
+          PR_NUMBER: ${{ github.event.number }}
+          BASE: /axion-blog/pr-preview/pr-${{ github.event.number }}/
+          BUILD_TAG: preview-pr-${{ github.event.number }}
+
+      - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          qr-code: false
+          deploy-commit-message: Preview for PR ${{ github.event.number }}
+          remove-commit-message: Remove preview for PR ${{ github.event.number }}

@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import { getEntry, render } from "astro:content";
+import JoinCta from "../components/JoinCta.astro";
+import Base from "../layouts/Base.astro";
+import { type Post, readingMinutes, visiblePosts } from "../lib/posts.ts";
+import { CATEGORY_LABEL, formatDate, href } from "../lib/site.ts";
+import { postJsonLd } from "../lib/structured-data.ts";
+
+export async function getStaticPaths() {
+  const posts = await visiblePosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const author = await getEntry(post.data.author);
+const { title, description, date, updated, changes, category, tags, cover, coverAlt, sources } = post.data;
+---
+
+<Base
+  title={title}
+  description={description}
+  path={`/${post.id}/`}
+  image={`/og/${post.id}.png`}
+  imageAlt={title}
+  type="article"
+  jsonLd={postJsonLd(post, author)}
+>
+  <article class="post">
+    <header class="post-head">
+      <p class="eyebrow">
+        <span class="accent">{CATEGORY_LABEL[category]}</span> · {formatDate(date)} · {readingMinutes(post)} min read
+        {post.data.draft ? " · Draft" : ""}
+      </p>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <p class="byline">
+        By <a href={href(`/author/${author?.id ?? ""}/`)}>{author?.data.name ?? "Axion"}</a>
+        {updated ? ` · Updated ${formatDate(updated)}` : ""}
+        {
+          tags.length > 0 ? (
+            <>
+              {" · "}
+              {tags.map((tag, i) => (
+                <>
+                  {i > 0 ? ", " : ""}
+                  <a href={href(`/tag/${tag}/`)}>{tag}</a>
+                </>
+              ))}
+            </>
+          ) : null
+        }
+      </p>
+    </header>
+
+    {
+      cover ? (
+        <figure class="cover">
+          <Image src={cover} alt={coverAlt ?? ""} widths={[720, 1440]} sizes="(max-width: 760px) 100vw, 720px" />
+        </figure>
+      ) : null
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      updated && changes ? (
+        <p class="correction">
+          <strong>Updated {formatDate(updated)}.</strong> {changes}
+        </p>
+      ) : null
+    }
+
+    <section class="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <ol>
+        {
+          sources.map((source) => (
+            <li>
+              <a href={source.url} rel="noopener">
+                {source.title}
+              </a>{" "}
+              <span class="read">read {formatDate(source.read)}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <JoinCta />
+  </article>
+</Base>

@@ -1,0 +1,40 @@
+---
+import PostCard from "../components/PostCard.astro";
+import Base from "../layouts/Base.astro";
+import { visiblePosts } from "../lib/posts.ts";
+import { blogJsonLd } from "../lib/structured-data.ts";
+
+const posts = await visiblePosts();
+const description =
+  "Trade breakdowns, results, guides and news from the Axion crypto trading community, with the sources for every claim.";
+---
+
+<Base
+  title="Axion blog"
+  bareTitle
+  description={description}
+  path="/"
+  image="/og/index.png"
+  imageAlt="Axion blog"
+  jsonLd={blogJsonLd()}
+>
+  <div class="page-head">
+    <p class="eyebrow"><span class="accent">Axion blog</span></p>
+    <h1>Notes from the Axion desk</h1>
+    <p class="lede">
+      Trade breakdowns, results, guides and news. Every post lists its sources, and every figure comes from the public
+      ledger with its losses included.
+    </p>
+  </div>
+  {
+    posts.length > 0 ? (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </ul>
+    ) : (
+      <p class="empty">Nothing published yet.</p>
+    )
+  }
+</Base>

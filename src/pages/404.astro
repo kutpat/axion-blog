@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import { href } from "../lib/site.ts";
+---
+
+<Base title="Page not found" description="This page is not on the Axion blog." path="/404/" image="/og/index.png" imageAlt="Axion blog">
+  <div class="page-head">
+    <p class="eyebrow"><span class="accent">404</span></p>
+    <h1>This page is not here</h1>
+    <p class="lede">
+      It may have moved, or the address has a typo. <a href={href("/")}>All posts are on the blog's front page.</a>
+    </p>
+  </div>
+</Base>

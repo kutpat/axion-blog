@@ -1,0 +1,27 @@
+---
+import { FOOTER_LINKS, href, IDENTITY_LINE, RISK_SENTENCE } from "../lib/site.ts";
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <ul class="footer-links">
+      <li><a href={href("/")}>Blog</a></li>
+      {
+        FOOTER_LINKS.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))
+      }
+      <li><a href={href("/rss.xml")}>RSS</a></li>
+    </ul>
+    <div class="identity">
+      <div class="mark">
+        <img src={href("/brand/axion-mark.svg")} alt="" width="20" height="20" />
+        <span>AXION</span>
+      </div>
+      <p>{RISK_SENTENCE}</p>
+      <p class="entity">{IDENTITY_LINE}</p>
+    </div>
+  </div>
+</footer>
