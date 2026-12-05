@@ -1,0 +1,31 @@
+---
+import { CATEGORIES, CATEGORY_PLURAL, type Category, href } from "../lib/site.ts";
+
+/**
+ * The filter row on the front page and the category pages. Plain links to
+ * static pages, so it works without JavaScript. A category with no posts
+ * yet gets no chip: an empty page is worse than a missing filter.
+ */
+interface Props {
+  active: Category | "all";
+  available: Category[];
+}
+
+const { active, available } = Astro.props;
+const shown = CATEGORIES.filter((category) => available.includes(category));
+---
+
+{
+  shown.length > 0 ? (
+    <nav class="chips" aria-label="Categories">
+      <a class="chip" href={href("/")} aria-current={active === "all" ? "page" : undefined}>
+        All posts
+      </a>
+      {shown.map((category) => (
+        <a class="chip" href={href(`/category/${category}/`)} aria-current={active === category ? "page" : undefined}>
+          {CATEGORY_PLURAL[category]}
+        </a>
+      ))}
+    </nav>
+  ) : null
+}

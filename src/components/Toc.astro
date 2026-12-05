@@ -1,0 +1,50 @@
+---
+import type { MarkdownHeading } from "astro";
+
+/**
+ * The post's contents, built from its own ## and ### headings. Beside the
+ * article on wide screens (sticky, with the current section marked by
+ * /post.js); a box that opens on tap above the article everywhere else.
+ * A post with fewer than two sections gets neither.
+ */
+interface Props {
+  headings: MarkdownHeading[];
+  variant: "sidebar" | "box";
+}
+
+const { headings, variant } = Astro.props;
+const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const sections = items.filter((heading) => heading.depth === 2).length;
+---
+
+{
+  sections >= 2 ? (
+    variant === "sidebar" ? (
+      <nav class="toc toc-sidebar" aria-label="Contents">
+        <p class="toc-title">Contents</p>
+        <ol>
+          {items.map((heading) => (
+            <li class={`toc-depth-${heading.depth}`}>
+              <a href={`#${heading.slug}`} data-toc-link>
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    ) : (
+      <details class="toc toc-box">
+        <summary>Contents</summary>
+        <ol>
+          {items.map((heading) => (
+            <li class={`toc-depth-${heading.depth}`}>
+              <a href={`#${heading.slug}`} data-toc-link>
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    )
+  ) : null
+}

@@ -38,6 +38,7 @@ export const UMAMI: { readonly websiteId: string; readonly src: string; readonly
 export const EVENT = {
   join: "blog-join",
   website: "blog-to-website",
+  share: "blog-share",
 } as const;
 
 export const HEADER_LINKS = [
@@ -63,6 +64,17 @@ export const CATEGORY_LABEL = {
   other: "Notes",
 } as const;
 
+/** The chips on the front page and the titles of the category pages. */
+export const CATEGORY_PLURAL = {
+  "trade-breakdown": "Trade breakdowns",
+  recap: "Results",
+  guide: "Guides",
+  news: "News",
+  other: "Notes",
+} as const;
+
+export const CATEGORIES = Object.keys(CATEGORY_LABEL) as Category[];
+
 export type Category = keyof typeof CATEGORY_LABEL;
 
 /**
@@ -79,7 +91,10 @@ export const RESERVED_SLUGS = [
   "version.txt",
   "404",
   "a.js",
+  "post.js",
   "brand",
+  "category",
+  "cover",
   "_astro",
 ] as const;
 

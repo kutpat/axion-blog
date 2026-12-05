@@ -42,6 +42,8 @@ const posts = defineCollection({
           .min(1, "every post lists at least one source (docs/research.md)"),
         credit: z.string().min(5).optional(),
         draft: z.boolean().default(false),
+        /** Shown in the "Start here" row on the front page. An editor's choice, kept to a handful. */
+        pick: z.boolean().default(false),
       })
       .refine((post) => (post.updated === undefined) === (post.changes === undefined), {
         message: "`updated` and `changes` go together: when a post was corrected, and what changed",
