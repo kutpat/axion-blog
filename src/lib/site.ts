@@ -28,11 +28,11 @@ export const IDENTITY_LINE = "© 2026 Axion Trading";
  * Empty means no tracker at all. The loader in public/a.js only runs on the
  * production hostname, so previews and local builds never report.
  */
-export const UMAMI = {
-  websiteId: "",
+export const UMAMI: { readonly websiteId: string; readonly src: string; readonly domain: string } = {
+  websiteId: "28ace505-0f8a-4148-a758-7a321f4a0b3f",
   src: "https://stats.axioncrypto.net/script.js",
   domain: "blog.axioncrypto.net",
-} as const;
+};
 
 /** Umami event names. Umami groups on the exact string, so they live here and nowhere else. */
 export const EVENT = {

@@ -106,6 +106,12 @@ jobs:
         run: |
           key=$(basename public/*.txt .txt | grep -E '^[0-9a-f]{32}$' | head -1)
           urls=$(curl -fsS https://blog.axioncrypto.net/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s .)
+          # A blog with no posts yet has only its front page; nothing worth
+          # asking a search engine to crawl.
+          if [ "$(echo "$urls" | jq length)" -le 1 ]; then
+            echo "Only the front page so far; not submitting."
+            exit 0
+          fi
           jq -n --arg key "$key" --argjson urls "$urls" \
             '{host: "blog.axioncrypto.net", key: $key, keyLocation: ("https://blog.axioncrypto.net/" + $key + ".txt"), urlList: $urls}' \
             | curl -sS -o /dev/null -w 'IndexNow answered %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
