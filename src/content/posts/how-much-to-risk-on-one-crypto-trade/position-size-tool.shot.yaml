@@ -1,0 +1,13 @@
+# Axion's free position-size tool with the post's example typed in:
+# a $10,000 account, 1% risk, entry $50,000, stop $47,500 (5% below), 10x.
+# Cropped from the Entry field to the results.
+kind: page
+url: https://axioncrypto.net/tools/position-size
+fill:
+  Account size: 10000
+  Risk per trade: 1
+  Entry: 50000
+  Stop: 47500
+  Leverage: 10
+from: text="Entry"
+to: ol

@@ -70,6 +70,8 @@ nears 10%, well past the 5% stop. With enough leverage the liquidation price
 moves inside the stop, and the exchange closes the trade before the stop can.
 The position-size tool warns when the figures reach that point.
 
+![Axion's position-size tool with an entry of 50,000, a stop of 47,500 and 10x leverage. It shows 100 USDT at risk, which is 1% of a 10,000 USDT account, a position of 0.04 units costing 2,000 USDT, and 200 USDT of margin.](./position-size-tool.png "The same example in Axion's free position-size tool: 100 USDT at risk, 0.04 bitcoin for 2,000 USDT, and 200 USDT of margin at 10x.")
+
 ## What 4 December did to a 10x long
 
 Now size by leverage instead. The same $10,000 account puts $1,000 of
@@ -83,6 +85,8 @@ before the fall reached 10%. Bitcoin fell 14%; ether and Solana fell further. At
 margin runs out before a 5% fall. Between 23:00 and midnight alone bitcoin
 went from $46,019 to a low of $42,000, almost 9%, so a 20x long opened at 23:00 would
 have been liquidated inside the hour.
+
+![Five-minute bitcoin chart on Binance from 20:00 to midnight UTC on 4 December 2026. An arrow marks a long bought at the 20:35 high of $48,980. Dashed red lines mark where it is liquidated at 20x, $46,718, and at 10x, $44,259. The price falls through both to a low of $42,000 at 23:05.](./liquidations-on-4-december.png "Where a long bought at Friday's high would have been liquidated: at 20x around 22:45 UTC, at 10x around 23:05. Isolated margin at Binance's lowest maintenance rate, before fees.")
 
 A trade sized from the stop would have lost its planned $100, plus whatever
 the stop gave up in the fill. A stop-market order becomes a market order when
