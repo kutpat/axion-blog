@@ -13,6 +13,11 @@ name: Release
 #
 # The deploy key can do one thing on the server: switch which blog image runs.
 # A green run here is checked through the public edge, not only on the host.
+#
+# Each run posts to the blog's own Discord deploy webhook when it starts and
+# when it finishes, fails or is cancelled, in the same words as the other Axion
+# releases. The webhook is a secret of the production environment, like the
+# deploy key, so no workflow on a branch can read it and post as Axion.
 
 on:
   release:
@@ -35,10 +40,20 @@ jobs:
     env:
       TAG: ${{ github.event.release.tag_name }}
       IMAGE: ghcr.io/kutpat/axion-blog
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_DEPLOY_WEBHOOK_URL }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Notify Discord deploy started
+        if: env.DISCORD_WEBHOOK_URL != ''
+        continue-on-error: true
+        run: |
+          printf '[STARTED] Axion blog %s deploy to PROD-FRA started by %s at %s\nCommit: %s\n' \
+            "$TAG" "$GITHUB_ACTOR" "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" "${GITHUB_SHA:0:7}" \
+            | jq -Rs '{content: .}' \
+            | curl -sS -m 15 -X POST -H 'Content-Type: application/json' --data @- "$DISCORD_WEBHOOK_URL"
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
@@ -116,3 +131,32 @@ jobs:
             '{host: "blog.axioncrypto.net", key: $key, keyLocation: ("https://blog.axioncrypto.net/" + $key + ".txt"), urlList: $urls}' \
             | curl -sS -o /dev/null -w 'IndexNow answered %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
                 -H 'Content-Type: application/json; charset=utf-8' --data-binary @-
+
+      - name: Notify Discord deploy succeeded
+        if: success() && env.DISCORD_WEBHOOK_URL != ''
+        continue-on-error: true
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          printf '[FINISHED] Axion blog %s deploy to PROD-FRA finished successfully at %s\nCommit: %s\nImage: %s\n' \
+            "$TAG" "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" "${GITHUB_SHA:0:7}" "$DIGEST" \
+            | jq -Rs '{content: .}' \
+            | curl -sS -m 15 -X POST -H 'Content-Type: application/json' --data @- "$DISCORD_WEBHOOK_URL"
+
+      - name: Notify Discord deploy failed
+        if: failure() && env.DISCORD_WEBHOOK_URL != ''
+        continue-on-error: true
+        run: |
+          printf '[FAILED] Axion blog %s deploy to PROD-FRA failed at %s\n' \
+            "$TAG" "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" \
+            | jq -Rs '{content: .}' \
+            | curl -sS -m 15 -X POST -H 'Content-Type: application/json' --data @- "$DISCORD_WEBHOOK_URL"
+
+      - name: Notify Discord deploy cancelled
+        if: cancelled() && env.DISCORD_WEBHOOK_URL != ''
+        continue-on-error: true
+        run: |
+          printf '[CANCELLED] Axion blog %s deploy to PROD-FRA was cancelled at %s\n' \
+            "$TAG" "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" \
+            | jq -Rs '{content: .}' \
+            | curl -sS -m 15 -X POST -H 'Content-Type: application/json' --data @- "$DISCORD_WEBHOOK_URL"

@@ -131,7 +131,9 @@ each comment.
    by title.
 3. The release workflow builds the site from the tag, deploys it, checks the
    live version through https://blog.axioncrypto.net/version.txt, checks every
-   page in the sitemap answers, and tells search engines about the pages.
+   page in the sitemap answers, and tells search engines about the pages. It
+   posts to the blog's Discord deploy webhook when it starts and when it
+   finishes, fails or is cancelled.
 4. A green run is not the last word. Open each new post on
    blog.axioncrypto.net at desktop and phone width.
 5. To roll back: re-run an earlier release's workflow, or use the deploy key's
