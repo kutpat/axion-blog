@@ -1,25 +1,33 @@
 ---
-import { Image } from "astro:assets";
 import { getEntry, render } from "astro:content";
-import JoinCta from "../components/JoinCta.astro";
+import AuthorBox from "../components/AuthorBox.astro";
+import Avatar from "../components/Avatar.astro";
+import JoinBand from "../components/JoinBand.astro";
+import PostCard from "../components/PostCard.astro";
+import PostCover from "../components/PostCover.astro";
+import ShareButtons from "../components/ShareButtons.astro";
+import Toc from "../components/Toc.astro";
 import Base from "../layouts/Base.astro";
-import { type Post, readingMinutes, visiblePosts } from "../lib/posts.ts";
-import { CATEGORY_LABEL, formatDate, href } from "../lib/site.ts";
+import { type Post, readingMinutes, related, visiblePosts } from "../lib/posts.ts";
+import { absolute, CATEGORY_LABEL, formatDate, href } from "../lib/site.ts";
 import { postJsonLd } from "../lib/structured-data.ts";
 
 export async function getStaticPaths() {
   const posts = await visiblePosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
 }
 
 interface Props {
   post: Post;
+  all: Post[];
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, all } = Astro.props;
+const { Content, headings } = await render(post);
 const author = await getEntry(post.data.author);
-const { title, description, date, updated, changes, category, tags, cover, coverAlt, sources } = post.data;
+const { title, description, date, updated, changes, category, tags, sources } = post.data;
+const url = absolute(`/${post.id}/`);
+const more = related(post, all, 3);
 ---
 
 <Base
@@ -31,69 +39,111 @@ const { title, description, date, updated, changes, category, tags, cover, cover
   type="article"
   jsonLd={postJsonLd(post, author)}
 >
-  <article class="post">
-    <header class="post-head">
-      <p class="eyebrow">
-        <span class="accent">{CATEGORY_LABEL[category]}</span> · {formatDate(date)} · {readingMinutes(post)} min read
-        {post.data.draft ? " · Draft" : ""}
-      </p>
-      <h1>{title}</h1>
-      <p class="lede">{description}</p>
-      <p class="byline">
-        By <a href={href(`/author/${author?.id ?? ""}/`)}>{author?.data.name ?? "Axion"}</a>
-        {updated ? ` · Updated ${formatDate(updated)}` : ""}
-        {
-          tags.length > 0 ? (
-            <>
-              {" · "}
-              {tags.map((tag, i) => (
-                <>
-                  {i > 0 ? ", " : ""}
-                  <a href={href(`/tag/${tag}/`)}>{tag}</a>
-                </>
-              ))}
-            </>
-          ) : null
-        }
-      </p>
-    </header>
+  <div class="post-layout">
+    <aside class="post-rail" aria-label="Share this post">
+      <div class="post-sticky">
+        <ShareButtons url={url} title={title} layout="column" />
+      </div>
+    </aside>
 
-    {
-      cover ? (
-        <figure class="cover">
-          <Image src={cover} alt={coverAlt ?? ""} widths={[720, 1440]} sizes="(max-width: 760px) 100vw, 720px" />
-        </figure>
-      ) : null
-    }
-
-    <div class="prose">
-      <Content />
-    </div>
-
-    {
-      updated && changes ? (
-        <p class="correction">
-          <strong>Updated {formatDate(updated)}.</strong> {changes}
+    <article class="post">
+      <header class="post-head">
+        <p class="post-kicker">
+          <a class="chip chip-static" href={href(`/category/${category}/`)}>{CATEGORY_LABEL[category]}</a>
+          <span>{formatDate(date)}</span>
+          <span aria-hidden="true">·</span>
+          <span>{readingMinutes(post)} min read</span>
+          {post.data.draft ? <span class="card-draft">Draft</span> : null}
         </p>
-      ) : null
-    }
+        <h1>{title}</h1>
+        <p class="lede">{description}</p>
+        <div class="post-byline">
+          <Avatar author={author} size={44} />
+          <div>
+            <a class="post-byline-name" href={href(`/author/${author?.id ?? ""}/`)}>{author?.data.name ?? "Axion"}</a>
+            <span class="post-byline-role">
+              {author?.data.role ?? ""}
+              {updated ? ` · Updated ${formatDate(updated)}` : ""}
+            </span>
+          </div>
+        </div>
+        <div class="post-share-row">
+          <ShareButtons url={url} title={title} layout="row" />
+        </div>
+      </header>
 
-    <section class="sources" aria-labelledby="sources-heading">
-      <h2 id="sources-heading">Sources</h2>
-      <ol>
-        {
-          sources.map((source) => (
-            <li>
-              <a href={source.url} rel="noopener">
-                {source.title}
-              </a>{" "}
-              <span class="read">read {formatDate(source.read)}</span>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
+      <figure class="post-cover">
+        <PostCover post={post} eager sizes="(max-width: 780px) 100vw, 720px" />
+      </figure>
 
-    <JoinCta />
-  </article>
+      <Toc headings={headings} variant="box" />
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        updated && changes ? (
+          <p class="correction">
+            <strong>Updated {formatDate(updated)}.</strong> {changes}
+          </p>
+        ) : null
+      }
+
+      {
+        tags.length > 0 ? (
+          <p class="post-tags">
+            {tags.map((tag) => (
+              <a class="chip" href={href(`/tag/${tag}/`)}>
+                {tag}
+              </a>
+            ))}
+          </p>
+        ) : null
+      }
+
+      <details class="sources-box">
+        <summary>Sources ({sources.length})</summary>
+        <ol>
+          {
+            sources.map((source) => (
+              <li>
+                <a href={source.url} rel="noopener">
+                  {source.title}
+                </a>{" "}
+                <span class="read">read {formatDate(source.read)}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </details>
+
+      {author ? <AuthorBox author={author} /> : null}
+    </article>
+
+    <aside class="post-aside">
+      <div class="post-sticky">
+        <Toc headings={headings} variant="sidebar" />
+      </div>
+    </aside>
+  </div>
+
+  <JoinBand placement="post-end" />
+
+  {
+    more.length > 0 ? (
+      <section class="section" aria-labelledby="more">
+        <h2 class="section-title" id="more">
+          More from the blog
+        </h2>
+        <div class="tiles">
+          {more.map((other) => (
+            <PostCard post={other} variant="tile" headingLevel={3} />
+          ))}
+        </div>
+      </section>
+    ) : null
+  }
+
+  <script is:inline defer src={href("/post.js")}></script>
 </Base>

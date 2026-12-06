@@ -1,0 +1,42 @@
+---
+import Bento from "../../components/Bento.astro";
+import CategoryChips from "../../components/CategoryChips.astro";
+import JoinBand from "../../components/JoinBand.astro";
+import Base from "../../layouts/Base.astro";
+import { inGroupsOfFour, type Post, visiblePosts } from "../../lib/posts.ts";
+import { CATEGORY_PLURAL, type Category } from "../../lib/site.ts";
+
+export async function getStaticPaths() {
+  const posts = await visiblePosts();
+  const available = [...new Set(posts.map((post) => post.data.category))];
+  return available.map((category) => ({
+    params: { category },
+    props: { posts: posts.filter((post) => post.data.category === category), available },
+  }));
+}
+
+interface Props {
+  posts: Post[];
+  available: Category[];
+}
+
+const category = Astro.params.category as Category;
+const { posts, available } = Astro.props;
+const name = CATEGORY_PLURAL[category];
+---
+
+<Base
+  title={name}
+  description={`${name} from the Axion blog.`}
+  path={`/category/${category}/`}
+  image="/og/index.png"
+  imageAlt="Axion blog"
+>
+  <header class="blog-hero">
+    <p class="eyebrow"><span class="accent">Axion blog</span></p>
+    <h1>{name}</h1>
+    <CategoryChips active={category} available={available} />
+  </header>
+  {inGroupsOfFour(posts).map((group, i) => <Bento group={group} flip={i % 2 === 1} />)}
+  <JoinBand placement={`category-${category}`} />
+</Base>

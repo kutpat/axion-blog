@@ -1,0 +1,38 @@
+---
+/**
+ * The one call to action, at the end of every post and of the front page.
+ * It belongs to the layout, so a post cannot remove it or add a second one.
+ *
+ * Every claim in it is the website's approved copy: the trial terms from the
+ * homepage FAQ, "free membership does not expire" from /membership. Change it
+ * only when the website's wording changes.
+ */
+import { BLOG_INVITE, EVENT, href, WEBSITE_URL } from "../lib/site.ts";
+
+interface Props {
+  placement: string;
+}
+
+const { placement } = Astro.props;
+---
+
+<section class="band" aria-labelledby={`band-${placement}`}>
+  <div class="band-copy">
+    <p class="eyebrow"><span class="accent">Free to join</span></p>
+    <h2 id={`band-${placement}`}>Join Axion on Discord</h2>
+    <p>
+      Free membership does not expire. Premium adds every analyst signal and trade thread, and you can try it for three
+      days: no card, nothing to cancel, claimed with one button inside Discord, one per member.
+    </p>
+    <div class="band-actions">
+      <a class="join" href={BLOG_INVITE} data-umami-event={EVENT.join} data-umami-event-placement={placement}>Join free</a>
+      <a
+        class="band-secondary"
+        href={`${WEBSITE_URL}/membership`}
+        data-umami-event={EVENT.website}
+        data-umami-event-target="membership">Compare free and premium</a
+      >
+    </div>
+  </div>
+  <img class="band-mark" src={href("/brand/axion-mark.svg")} alt="" width="160" height="160" loading="lazy" />
+</section>

@@ -20,7 +20,8 @@
     "fix:images": "node tools/fix-images.ts",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "chart": "node tools/chart.ts"
   },
   "simple-git-hooks": {
     "pre-commit": "node tools/precommit.ts"
@@ -41,6 +42,7 @@
     "remark-directive": "^4.0.0",
     "satori": "^0.64.3",
     "sharp": "^0.35.6",
+    "simple-icons": "^16.39.0",
     "unist-util-visit": "^5.2.0",
     "yaml": "^2.9.1"
   },

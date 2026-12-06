@@ -1,6 +1,7 @@
 ---
 name: Axion Team
 kind: team
+avatar: ./axion-team.png
 role: The people who run Axion
 links:
   - label: axioncrypto.net

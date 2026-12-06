@@ -31,3 +31,29 @@ export function readingMinutes(post: Post): number {
 export function lastChanged(post: Post): Date {
   return post.data.updated ?? post.data.date;
 }
+
+/**
+ * Up to `count` other posts worth reading next: same category first, then the
+ * most shared tags, then the newest. Never the post itself.
+ */
+export function related(post: Post, all: Post[], count = 3): Post[] {
+  const tags = new Set(post.data.tags);
+  const score = (other: Post) =>
+    (other.data.category === post.data.category ? 10 : 0) + other.data.tags.filter((tag) => tags.has(tag)).length;
+  return all
+    .filter((other) => other.id !== post.id)
+    .sort((a, b) => score(b) - score(a) || b.data.date.getTime() - a.data.date.getTime())
+    .slice(0, count);
+}
+
+/** Groups of four for the front page: one large card and three compact ones. */
+export function inGroupsOfFour(posts: Post[]): Post[][] {
+  const groups: Post[][] = [];
+  for (let i = 0; i < posts.length; i += 4) groups.push(posts.slice(i, i + 4));
+  return groups;
+}
+
+/** The address of a post's cover: its own picture if it has one, else the generated one. */
+export function generatedCoverPath(post: Post): string {
+  return `/cover/${post.id}.webp`;
+}

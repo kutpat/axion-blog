@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import { generatedCoverPath, type Post } from "../lib/posts.ts";
+import { href } from "../lib/site.ts";
+
+/**
+ * A post's own picture when it has one, otherwise its generated cover
+ * (src/lib/cover.ts). The generated one is decoration, so its alt is empty;
+ * a writer's picture carries `coverAlt`.
+ */
+interface Props {
+  post: Post;
+  /** The sizes attribute for the space the picture fills. */
+  sizes: string;
+  /** Above the fold on the post page: load it first. */
+  eager?: boolean;
+  class?: string;
+}
+
+const { post, sizes, eager = false, class: className } = Astro.props;
+const { cover, coverAlt } = post.data;
+---
+
+{
+  cover ? (
+    <Image
+      class={className}
+      src={cover}
+      alt={coverAlt ?? ""}
+      widths={[480, 800, 1200, 1600]}
+      sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : "auto"}
+    />
+  ) : (
+    <img
+      class={className}
+      src={href(generatedCoverPath(post))}
+      alt=""
+      width="1600"
+      height="900"
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      fetchpriority={eager ? "high" : "auto"}
+    />
+  )
+}
