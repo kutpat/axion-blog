@@ -1,7 +1,7 @@
 ---
 title: How much to risk on one crypto trade
 description: What bitcoin's 14% fall on 4 December 2026 did to a 10x long, and how to size a trade from its stop when it has one entry or two.
-date: 2026-12-05T21:00:00Z
+date: 2026-12-06T19:25:00Z
 author: axion-team
 category: guide
 tags: [risk-management, position-sizing, leverage]
