@@ -157,6 +157,11 @@ was in the pull request.
 - **Template furniture.** "Key takeaways", "TL;DR" and FAQ blocks. Keep one
   only if a reader really needs it. An FAQ needs questions people actually
   asked.
+- **No picture in a long post.** Over 600 words and nothing to look at. A
+  post about a move, a level or a tool should show it
+  ([pictures.md](pictures.md)).
+- **A wall of text.** More than 400 words of paragraphs in a row, with no
+  heading, picture, table, list or aside between them.
 
 Lists are for things that are genuinely parallel: steps, options, items. An
 explanation is prose. Headings come when a post is long enough to need them,

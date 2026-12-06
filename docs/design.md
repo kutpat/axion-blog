@@ -52,7 +52,7 @@ few fields, never through code.
 | Block | Write | Use it for |
 | --- | --- | --- |
 | Heading | `## Section`, `### Sub-section` | Long posts only, roughly one per 300 to 400 words. |
-| Picture with caption | `![What it shows](./chart.png "Caption")` | Any picture. The caption says what to look at. |
+| Picture with caption | `![What it shows](./chart.png "Caption")` | Any picture ([pictures.md](pictures.md)). The caption says what to look at. |
 | Aside | `:::note` ... `:::` | Something the reader should not miss. At most two per post. |
 | Risk aside | `:::risk[Before you size up]` ... `:::` | A risk the reader must weigh. The label in brackets is optional. |
 | Performance figures | `::figures{snapshot=2026-12-05 window=30}` | Axion's published results for a window, wins and losses together. |
@@ -63,48 +63,20 @@ That is the whole set. A new kind of block is a code change for kutpat.
 
 ## Pictures
 
-There is no restriction on the kind of picture. There is a high bar on
-quality, because the first posts decide what the brand looks like.
-
-**Real material is best.** Annotated charts, screenshots of real calls and bot
-output, real Discord captures, Axion's brand assets. They are what nobody else
-can show.
-
-**Every picture must:**
-
-- be sharp on a phone: a cover at least 1200px wide (1600x900 is ideal), a
-  picture in the text at least 800px wide;
-- have text that is readable at 375px wide, which is a phone held upright;
-- live in the post's own folder. Never link a picture from another site, and
-  never from Discord, whose links expire within a day;
-- have alt text that says what the picture shows and why it is there, in a few
-  words. "Chart" or "image" is not alt text;
-- be under 3 MB. Export at 2400px wide or less;
-- carry no location data. `pnpm fix:images` strips it from phone photos.
-
-**Charts** follow the rules the Axion lesson charts were built on:
-
-- Choose the teaching point first, then the window of the chart that shows it.
-- Never put a banner over the price action. Titles and captions extend the
-  canvas above or below the chart.
-- Every label on a chart sits on a dark backing plate. Yellow text on a green
-  candle is unreadable without one.
-- A screenshot with a label is not the same as a picture that argues
-  something. Mark the moment the reader should look at.
-
-**Stock photos and generated pictures** are allowed. Name the file `stock-...`
-or `ai-...` and fill in `credit` in the frontmatter: who made it and under
-what licence. Avoid the clichés that say "content farm" before anyone reads a
-word: golden bulls, glowing coins, rockets, robots, hooded hackers, laptops
-covered in green numbers. A generated picture may illustrate an idea. It may
-never stand in for a real screen, chart, figure or person (see
-[claims.md](claims.md)).
+When a post needs a picture, what makes one easy to understand, how to take
+real charts and screenshots with `pnpm shot`, and the standard every picture
+meets: [pictures.md](pictures.md). In short: real material, marked the way a
+trader marks a chart, never a designed infographic. A tall picture, such as a
+screenshot at phone width, shrinks and centres on a desktop rather than
+filling the column.
 
 ## What makes a page look generated
 
 Avoid these, in pictures and in the structure of a post:
 
 - gradient text, glassmorphism, neon glow, purple and blue tech gradients;
+- pictures designed as infographics: glowing cards, slogan titles inside the
+  picture, numbers in coloured pills;
 - emoji as icons or bullet points;
 - a grid of identical icons each with three words under it;
 - a "Key takeaways" box at the top of every post;
@@ -115,5 +87,5 @@ Avoid these, in pictures and in the structure of a post:
 ## Checked at phone width
 
 A post is not done until it has been looked at 375px and 320px wide: pictures
-readable, tables scrolling rather than squashing, nothing wider than the
-screen. Most readers arrive from Discord on a phone.
+readable, tables fitting or scrolling inside their box rather than squashing,
+nothing wider than the screen. Most readers arrive from Discord on a phone.

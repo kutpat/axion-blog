@@ -29,5 +29,5 @@
 ## Checked
 
 - [ ] `pnpm check` passes
-- [ ] Previewed at desktop and phone width
+- [ ] Previewed at desktop and phone width, pictures readable on the phone
 - [ ] Only `src/content/posts/` and `src/content/authors/` changed (or the reason is given above)

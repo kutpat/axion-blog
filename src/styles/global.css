@@ -959,14 +959,19 @@ a.chip-static:hover {
   margin: 2.2em 0;
 }
 
+/* A tall picture, such as a screenshot taken at phone width, never takes more
+   than most of the screen's height: on a desktop it shrinks and centres
+   instead of filling the column with a phone-shaped block. */
 .prose img {
   display: block;
+  width: auto;
+  max-height: 80vh;
   border-radius: 14px;
   border: 1px solid var(--line-base);
 }
 
 .prose figure img {
-  margin: 0;
+  margin: 0 auto;
 }
 
 .prose figcaption {
@@ -1013,6 +1018,15 @@ a.chip-static:hover {
   font-size: 14px;
   color: var(--text-data);
   font-variant-numeric: tabular-nums;
+}
+
+/* A four-column table is 32px too wide for a 320px screen at full padding,
+   and then its last column hides behind a sideways scroll. */
+@media (max-width: 400px) {
+  .prose th,
+  .prose td {
+    padding: 10px 9px;
+  }
 }
 
 /* Asides and the figures block ------------------------------------------------- */

@@ -58,7 +58,8 @@ Follow [docs/workflow.md](docs/workflow.md) step by step. In short:
    without those answers.
 2. **Research** ([docs/research.md](docs/research.md)). Sources first, claims
    table as you go.
-3. **Outline.** One line per section. Agree it before drafting.
+3. **Outline.** One line per section, with the picture it needs, if any.
+   Agree it before drafting.
 4. **Draft** with `draft: true` in the frontmatter (`pnpm new-post "Title"`
    creates the folder).
 5. **Fact-check** in a separate pass that re-opens every source.
@@ -78,9 +79,23 @@ write your own.
 
 ## Pictures and design
 
-The blog looks like axioncrypto.net and you cannot change that from a post.
-What a post can use, and the standard every picture has to meet, is in
-[docs/design.md](docs/design.md). Pictures go in the post's own folder.
+- **Show what the reader would otherwise have to picture.** A price move, the
+  levels of a trade, a tool with the example typed in, a real call: put it on
+  the page instead of describing it in another paragraph. Plan one picture for
+  each section built on prices, levels or a screen; a long post with none gets
+  a warning.
+- **Real pictures, never designed ones.** A chart of real candles marked the
+  way a trader marks one, a screenshot of a real page, a capture of a real
+  message. No infographics, no glowing cards, no slogans inside pictures: they
+  look generated and are harder to read. `pnpm shot` takes real charts and
+  screenshots of axioncrypto.net from a few lines of description.
+- **One point per picture**, readable on a phone, with the same numbers as the
+  text and a caption that says what to look at.
+
+How, and the standard every picture meets: [docs/pictures.md](docs/pictures.md).
+The blog looks like axioncrypto.net and you cannot change that from a post;
+what a post can use is in [docs/design.md](docs/design.md). Pictures go in the
+post's own folder.
 
 ## Commands
 
@@ -90,6 +105,7 @@ What a post can use, and the standard every picture has to meet, is in
 | `pnpm dev` | Preview at http://localhost:4321. Drafts are shown there. |
 | `pnpm new-post "Title"` | Creates a post folder with the frontmatter filled in. |
 | `pnpm figures` | Saves today's performance figures for `::figures`. |
+| `pnpm shot <file or folder>` | Takes a real chart or a screenshot of axioncrypto.net from a `.shot.yaml` description. |
 | `pnpm check` | Every check: types, writing, claims, pictures, build, links. |
 | `pnpm check:writing` | The writing and claims check alone (fast). |
 | `pnpm fix:images` | Strips location and camera data from photos. |
