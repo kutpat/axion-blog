@@ -58,7 +58,9 @@ const H = 900;
 const plot = { left: 80, right: 1430, top: 230, bottom: 740 };
 const high = candles.reduce((a, b) => (b.h > a.h ? b : a));
 const low = candles.reduce((a, b) => (b.l < a.l ? b : a));
-const pad = (high.h - low.l) * 0.08;
+// Headroom above the high and below the low, where their labels go: nothing
+// in the data is ever there, so a label can never cover the price action.
+const pad = (high.h - low.l) * 0.14;
 const max = high.h + pad;
 const min = low.l - pad;
 const x = (i: number) => plot.left + ((i + 0.5) / candles.length) * (plot.right - plot.left);
@@ -74,8 +76,15 @@ const clock = (t: number) => new Date(t).toISOString().slice(11, 16);
 const day = (t: number) =>
   new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(t);
 
-// Five price levels for the right-hand axis.
-const levels = Array.from({ length: 5 }, (_, i) => min + ((max - min) * (i + 0.5)) / 5);
+// Round price levels for the right-hand axis: steps of 1, 2, 2.5 or 5 times a power of ten.
+function niceStep(raw: number): number {
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const f = raw / power;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * power;
+}
+const step = niceStep((max - min) / 5);
+const levels: number[] = [];
+for (let level = Math.ceil(min / step) * step; level <= max; level += step) levels.push(level);
 // A time label on each round hour, or at most six.
 const hourly = candles.map((c, i) => ({ c, i })).filter(({ c }) => new Date(c.t).getUTCMinutes() === 0);
 const ticks =
@@ -111,7 +120,7 @@ const mark = `data:image/png;base64,${markPng.toString("base64")}`;
 function plate(text: string, px: number, py: number, side: "left" | "right", above: boolean): Node {
   const width = text.length * 15 + 36;
   const left = Math.max(plot.left, Math.min(plot.right - width, side === "right" ? px + 22 : px - 22 - width));
-  const top = above ? py - 66 : py + 22;
+  const top = above ? py - 62 : py + 16;
   return el(
     "div",
     {
@@ -251,14 +260,14 @@ const tree = el(
       highPoint.px,
       highPoint.py,
       highPoint.px < W / 2 ? "right" : "left",
-      false,
+      true,
     ),
     plate(
       `Low ${money(low.l)} · ${clock(low.t)}`,
       lowPoint.px,
       lowPoint.py,
       lowPoint.px < W / 2 ? "right" : "left",
-      true,
+      false,
     ),
     // Source, below the chart.
     el(
