@@ -21,7 +21,8 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "prepare": "simple-git-hooks",
-    "chart": "node tools/chart.ts"
+    "chart": "node tools/chart.ts",
+    "shot": "node tools/shot.ts"
   },
   "simple-git-hooks": {
     "pre-commit": "node tools/precommit.ts"
@@ -50,6 +51,8 @@
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.6.10",
     "@types/node": "^26.6.11",
+    "lightweight-charts": "5.3.0",
+    "playwright": "1.62.1",
     "simple-git-hooks": "^2.14.0",
     "typescript": "^6.0.3"
   }

@@ -21,7 +21,9 @@ Follow `docs/workflow.md`, section "Reviewing a pull request". In short:
    every mention of another company, plus at least three other claims chosen
    at random from the claims table: open the source and confirm the sentence.
 6. **Pictures and layout** on the preview link from the pull request (or
-   `pnpm dev`), at desktop, 375px and 320px wide.
+   `pnpm dev`), at desktop, 375px and 320px wide. Each picture makes one
+   point, looks real rather than designed, and matches the text and its
+   `.shot.yaml` (`docs/pictures.md`).
 7. **Verdict for kutpat**, short: publish, or the list of changes needed, each
    with the line and the reason.
 8. On kutpat's "publish": squash merge with the admin bypass (`gh pr merge <n> --squash --admin`; the ruleset refuses any other merge), then

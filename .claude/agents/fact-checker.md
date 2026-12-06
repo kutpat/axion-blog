@@ -28,6 +28,9 @@ Check as well:
 - Axion facts against `docs/axion-facts.md` and axioncrypto.net.
 - Performance figures: they must come from `::figures` or link the ledger, with
   the window and the losses beside them (`docs/claims.md`).
+- Pictures: every number, level and label in a picture is a claim. Check it
+  against the `.shot.yaml` beside the picture (its `#` notes carry the sums),
+  against the source, and against the sentence in the post that uses it.
 
 Report as a table: claim, verdict, what the source actually says, the fix.
 List anything you could not check, and why. Do not soften findings, and do not

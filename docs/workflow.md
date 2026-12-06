@@ -28,14 +28,19 @@ claims table started as you read.
 
 ### 3. Outline
 
-One line per section, in order. Show it and wait for an OK before drafting.
-The outline is where a weak post is cheapest to fix.
+One line per section, in order, and for each section the picture it needs, if
+any: the chart, the screen or the capture, and the one thing it shows
+([pictures.md](pictures.md)). Show it and wait for an OK before drafting. The
+outline is where a weak post is cheapest to fix.
 
 ### 4. Draft
 
 - `pnpm new-post "Your title"` creates `src/content/posts/<slug>/index.md` as a
   draft. Fill in the frontmatter as you go, `sources` included.
-- Pictures go in the same folder and are linked as `./name.png`.
+- Pictures go in the same folder and are linked as `./name.png`. Real charts
+  and screenshots of axioncrypto.net: write a `.shot.yaml` and run
+  `pnpm shot` ([pictures.md](pictures.md)). Anything else, ask the writer for
+  the screenshot or capture.
 - Performance figures: `pnpm figures`, then `::figures{snapshot=<date> window=30}`.
 - Write to [writing.md](writing.md). Keep `draft: true` until the writer says
   the post is ready.
@@ -109,6 +114,8 @@ each comment.
    mention of another company, and at least three other claims from the table,
    chosen at random. Open the source each time.
 5. **Pictures and layout** on the preview link, at desktop, 375px and 320px.
+   Each picture makes one point, looks real rather than designed, and its
+   numbers match the text and its `.shot.yaml`.
 6. **Verdict**: publish, or the changes needed, each with the line and the
    reason. Changes go back as one review comment.
 
