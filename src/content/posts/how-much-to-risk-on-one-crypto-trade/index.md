@@ -5,6 +5,8 @@ date: 2026-12-05T21:00:00Z
 author: axion-team
 category: guide
 tags: [risk-management, position-sizing, leverage]
+cover: ./cover.png
+coverAlt: Bitcoin's price on Binance from 20:00 to midnight UTC on 4 December 2026, falling from a high of $48,980 at 20:35 to a low of $42,000 at 23:05
 sources:
   - title: Binance BTCUSDT hourly candles, 2 to 4 December 2026
     url: https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1796169600000&limit=72
@@ -18,6 +20,9 @@ sources:
   - title: Binance BTCUSDT one-minute candles, 23:00 to 23:59 UTC on 4 December 2026
     url: https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1m&startTime=1796425200000&limit=60
     read: 2026-12-05
+  - title: Binance BTCUSDT five-minute candles, 20:00 to midnight UTC on 4 December 2026 (the cover chart)
+    url: https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=5m&startTime=1796414400000&endTime=1796428799999&limit=1000
+    read: 2026-12-06
   - title: "CoinDesk, 5 December 2026: Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat"
     url: https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat
     read: 2026-12-05
