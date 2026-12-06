@@ -75,6 +75,18 @@ export async function checkFolder(folder: string): Promise<ImageFinding[]> {
     }
   }
 
+  // A description for `pnpm shot` needs the picture it takes, beside it.
+  for (const name of readdirSync(folder)) {
+    const described = /^(.*)\.shot\.ya?ml$/.exec(name);
+    if (described && !existsSync(join(folder, `${described[1]}.png`))) {
+      out.push({
+        path: rel(join(folder, name)),
+        level: "error",
+        message: `Its picture has not been taken yet. Run: pnpm shot ${rel(join(folder, name))}`,
+      });
+    }
+  }
+
   const credit = typeof post.data.credit === "string" && post.data.credit.trim().length > 0;
   for (const name of readdirSync(folder)) {
     if (!PICTURE.test(name)) continue;

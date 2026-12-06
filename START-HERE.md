@@ -95,9 +95,11 @@ Your agent will then:
 6. Never link to another community. Name them in plain text if you must.
 7. Nothing private: no member emails, DMs, tickets, payments, revenue.
 8. No em dashes, no emoji, no hype. Plain and specific.
-9. Pictures: sharp, in the post's folder, with real alt text. Real material is
-   best; stock or AI pictures need a credit line and must never pretend to be
-   a real screen or result.
+9. Pictures: a long post shows what it talks about, such as the chart of a
+   move or a tool with the example typed in. Real material, never designed
+   graphics: your agent can take real charts and screenshots of axioncrypto.net
+   itself, and will ask you for anything else. Stock or AI pictures need a
+   credit line and must never pretend to be a real screen or result.
 10. The repository is public. Drafts can be read by anyone. Keep anything
     secret, like an unannounced launch, off GitHub until it is ready to publish.
 11. You never publish. kutpat does.

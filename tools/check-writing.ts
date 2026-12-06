@@ -253,6 +253,53 @@ function structure(post: PostFile, out: Finding[]): void {
       message: `${bold} bold phrases in ${total} words. Bold at most twice per 300 words.`,
     });
   }
+
+  // Pictures (docs/pictures.md): a long post with nothing to look at, and long
+  // runs of paragraphs with nothing between them.
+  if (total > 600 && !/!\[[^\]]*\]\(/.test(post.body)) {
+    out.push({
+      path: post.path,
+      line: post.bodyLine,
+      column: 1,
+      level: "warn",
+      rule: "no-picture",
+      message: `${total} words and no picture in the text. Show the move, the levels or the screen the post talks about (docs/pictures.md).`,
+    });
+  }
+  const source = post.body.split("\n");
+  const plain = post.prose.split("\n");
+  let run = 0;
+  let runStart = 0;
+  let flagged = false;
+  let i = 0;
+  while (i < source.length) {
+    if ((source[i] ?? "").trim() === "") {
+      i++;
+      continue;
+    }
+    const start = i;
+    while (i < source.length && (source[i] ?? "").trim() !== "") i++;
+    // Headings, pictures, tables, lists, quotes and blocks all break a run.
+    if (/^(?:#{1,6}\s|!\[|\||>|:{2,}|[-*+]\s|\d+[.)]\s|```|~~~|<)/.test((source[start] ?? "").trim())) {
+      run = 0;
+      flagged = false;
+      continue;
+    }
+    if (run === 0) runStart = start;
+    run += words(plain.slice(start, i).join(" ")).length;
+    if (run > 400 && !flagged) {
+      flagged = true;
+      out.push({
+        path: post.path,
+        line: post.bodyLine + runStart,
+        column: 1,
+        level: "warn",
+        rule: "text-wall",
+        message:
+          "Over 400 words of paragraphs in a row. Put a picture, a table or a heading where the reader needs a pause (docs/pictures.md).",
+      });
+    }
+  }
 }
 
 function links(post: PostFile, out: Finding[]): void {
