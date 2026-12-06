@@ -1,0 +1,23 @@
+# Bitcoin on Friday night, 4 December 2026. A long bought at the 20:35 high is
+# liquidated at about -4.6% at 20x and -9.6% at 10x: isolated margin at
+# Binance's lowest maintenance margin rate (0.4%), before fees.
+#   20x: 48,980 x (1 - 1/20) / (1 - 0.004) = 46,718
+#   10x: 48,980 x (1 - 1/10) / (1 - 0.004) = 44,259
+kind: chart
+symbol: BTCUSDT
+interval: 5m
+from: 2026-12-04T20:00Z
+to: 2026-12-05T00:00Z
+lines:
+  - price: 46718
+    label: 20x long liquidated
+    colour: red
+  - price: 44259
+    label: 10x long liquidated
+    colour: red
+marks:
+  - at: high
+    label: Long bought here
+  - at: low
+    label: Low
+    colour: white
