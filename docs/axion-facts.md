@@ -53,8 +53,8 @@ Read from axioncrypto.net on 2026-12-05.
 | --- | --- |
 | 61 lessons in 6 stages, written off the same trades that appear in the ledger. 5 are free to read, the risk management lesson among them; the rest come with a membership. | https://axioncrypto.net/learn |
 | Never copy text from a members-only lesson into a post. Link the lesson. | [claims.md](claims.md) |
-| The free position-size tool takes account size, risk per trade, entry and stop, and lets the stop decide how much to buy. Account size and risk stay in the browser. | https://axioncrypto.net/tools/position-size |
-| Most calls enter at market and announce a level to add at underneath; the member version of the tool sizes both together. | https://axioncrypto.net/tools/position-size |
+| The free position-size tool takes account size, risk per trade (it starts at 1%), entry and stop, and lets the stop decide how much to buy. Do not repeat the page's "nothing leaves the page": the session replay records the result text, which echoes the account size. | https://axioncrypto.net/tools/position-size |
+| Many calls announce a second level to add at (a DCA): of 60 recently closed calls checked on 2026-12-05, 72% entered at market and 52% had a second entry level. Do not repeat the tool page's "most calls enter at market and announce a level to add at": only 28% did both. The member version of the tool sizes a call's whole entry plan. | Call pages on https://axioncrypto.net/performance |
 | The guides at /standards are checks a reader can run on any community, Axion included. | https://axioncrypto.net/standards |
 
 ## Links the blog uses

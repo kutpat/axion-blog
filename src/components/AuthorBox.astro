@@ -1,0 +1,23 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+import { href } from "../lib/site.ts";
+import Avatar from "./Avatar.astro";
+
+interface Props {
+  author: CollectionEntry<"authors">;
+}
+
+const { author } = Astro.props;
+const { Content } = await render(author);
+---
+
+<aside class="author-box" aria-label="About the author">
+  <Avatar author={author} size={56} />
+  <div>
+    <p class="author-box-name">
+      <a href={href(`/author/${author.id}/`)}>{author.data.name}</a>
+    </p>
+    {author.data.role ? <p class="author-box-role">{author.data.role}</p> : null}
+    <div class="author-box-bio"><Content /></div>
+  </div>
+</aside>

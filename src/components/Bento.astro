@@ -1,0 +1,31 @@
+---
+import type { Post } from "../lib/posts.ts";
+import PostCard from "./PostCard.astro";
+
+/**
+ * One block of the front page grid: a large shaded card and up to three
+ * compact entries beside it. Blocks alternate sides, as on ilert's blog.
+ */
+interface Props {
+  group: Post[];
+  flip: boolean;
+}
+
+const { group, flip } = Astro.props;
+const [feature, ...rest] = group;
+---
+
+{
+  feature ? (
+    <section class={`bento${flip ? " bento-flip" : ""}${rest.length === 0 ? " bento-single" : ""}`}>
+      <PostCard post={feature} variant="feature" />
+      {rest.length > 0 ? (
+        <div class="bento-list">
+          {rest.map((post) => (
+            <PostCard post={post} variant="compact" />
+          ))}
+        </div>
+      ) : null}
+    </section>
+  ) : null
+}

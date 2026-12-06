@@ -14,10 +14,38 @@ post controls is its words, its pictures and a few blocks.
 - **One type family, Schibsted Grotesk**, with weight doing the work (800 for
   titles, 700 for headings, 400 for text), and **JetBrains Mono** for figures,
   dates and small labels. Both are served from the blog itself.
-- **One reading column**, about 70 characters wide, at 17px. Long lines and
+- **One reading column**, about 70 characters wide, at 17.5px. Long lines and
   small type are where readers give up.
-- **No pop-ups, no sticky banners, no sidebars of widgets.** The join box at
-  the end of the post is the only call to action.
+- **No pop-ups and no sticky banners.** The join band at the end of a post and
+  of the front page is the only call to action.
+
+## The layout, and what drives it
+
+The structure follows ilert's blog (owner, 2026-12-05). Most of it builds
+itself from the frontmatter and the headings; a writer controls it through a
+few fields, never through code.
+
+- **Front page**: a hero with category chips, then a bento grid in blocks of
+  four: the newest post of each block as a large shaded card with its cover,
+  the next three as compact entries beside it, blocks alternating sides. A
+  block with one post left over lies wide, cover beside text. Then a "Start
+  here" row and the join band.
+- **Category chips** appear only for categories that have posts, and each has
+  its own page at `/category/<category>/`.
+- **"Start here"** lists posts with `pick: true` in their frontmatter. An
+  editor's choice: keep it to the three or four posts a newcomer should read
+  first.
+- **A post page** on a wide screen has three columns: share buttons on the
+  left, the article, and a "Contents" list on the right that marks the
+  section being read. On phones and tablets the share buttons sit under the
+  author and the contents fold into a box above the article.
+- **The contents** are built from the post's `##` and `###` headings, so good
+  headings matter twice. A post with fewer than two `##` sections gets none.
+- **After the article**: tags, the sources in a box that opens on tap, the
+  author box, the join band, and three related posts (same category first).
+- **Covers**: a post without a `cover` gets a generated one: the Axion mark,
+  the category and a curve that is unique to the post, never a figure. A
+  writer's own picture replaces it, and a real one is always better.
 
 ## What a post can use
 
