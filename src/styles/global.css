@@ -1015,6 +1015,15 @@ a.chip-static:hover {
   font-variant-numeric: tabular-nums;
 }
 
+/* A four-column table is 32px too wide for a 320px screen at full padding,
+   and then its last column hides behind a sideways scroll. */
+@media (max-width: 400px) {
+  .prose th,
+  .prose td {
+    padding: 10px 9px;
+  }
+}
+
 /* Asides and the figures block ------------------------------------------------- */
 
 .callout {
