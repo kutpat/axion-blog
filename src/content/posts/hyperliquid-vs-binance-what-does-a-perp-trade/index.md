@@ -1,7 +1,7 @@
 ---
 title: "Hyperliquid vs. Binance: what does a perp trade cost?"
 description: "We priced one real Axion call on both exchanges. Hyperliquid's fees were lower, but funding made the same bitcoin short cheaper on Binance."
-date: 2026-12-10T16:00:00Z
+date: 2026-12-11T16:47:00Z
 author: axion-team
 category: guide
 tags: [perpetuals, trading-fees, funding]
