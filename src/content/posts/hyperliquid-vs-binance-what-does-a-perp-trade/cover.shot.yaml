@@ -1,0 +1,23 @@
+# Triggerxbt's bitcoin short in Axion's signals, AXN-2026-11-23-00835:
+# posted 23:08 UTC on 23 November, filled at market at 61,365.8 (Axion's
+# record), stop 64,600, closed at the second target, 58,042.6, at 13:46 UTC
+# on 25 November. Its level to add at, 62,600, was never reached, so it is
+# left off the picture.
+# https://axioncrypto.net/performance/AXN-2026-11-23-00835
+kind: chart
+symbol: BTCUSDT
+interval: 1h
+from: 2026-11-23T18:00Z
+to: 2026-11-25T18:00Z
+width: 800
+height: 450
+lines:
+  - price: 64600
+    label: Stop
+    colour: red
+  - price: 58042.6
+    label: Second target
+    colour: green
+marks:
+  - at: 2026-11-23T23:08Z
+    label: Short opened here
