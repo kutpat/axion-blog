@@ -1,0 +1,11 @@
+# The cover: the opening of Axion's 2027 ranking page, from the edition label
+# to the line that says how the order is worked out. Taken narrow so the
+# headline stays readable when a phone shows the cover small. No server's
+# score, place or price is in the crop. The site's sticky top bar is hidden.
+kind: page
+url: https://axioncrypto.net/best-crypto-discord-servers
+width: 470
+hide:
+  - 'div[style*="sticky"]'
+from: "h1 >> xpath=../*[1]"
+to: "h1 + p"

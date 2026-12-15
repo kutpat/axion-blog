@@ -1,0 +1,9 @@
+# The Transparency group opened: the six checks a track record has to pass
+# in Axion's 2027 ranking. The first toggle in the section is Transparency's.
+kind: page
+url: https://axioncrypto.net/best-crypto-discord-servers
+width: 480
+click:
+  - "#method + p + div summary"
+from: "#method + p + div > div:first-child"
+to: "#method + p + div > div:first-child"
