@@ -1,7 +1,7 @@
 ---
 title: "Axion tops the 2027 signals Discord ranking: how we judged it"
 description: "The 20 yes-or-no checks behind Axion's 2027 crypto Discord ranking, and where to look for each one on a server before you pay."
-date: 2026-12-15T09:00:00Z
+date: 2026-12-15T00:55:00Z
 author: axion-team
 category: guide
 tags: [crypto-discords, track-records, signals]
@@ -35,7 +35,6 @@ sources:
   - title: "Discord: where can I find my user, server or message ID?"
     url: https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID
     read: 2026-12-15
-draft: true
 ---
 
 Axion's [2027 ranking of crypto trading and signals Discord servers](https://axioncrypto.net/best-crypto-discord-servers)
