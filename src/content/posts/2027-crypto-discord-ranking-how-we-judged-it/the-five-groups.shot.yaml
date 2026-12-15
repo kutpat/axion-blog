@@ -1,0 +1,8 @@
+# The five groups of checks behind Axion's 2027 ranking: the cards in
+# "How the order is worked out" on the ranking page. No server's score,
+# place, price or other fact is in the crop.
+kind: page
+url: https://axioncrypto.net/best-crypto-discord-servers
+width: 480
+from: "#method + p + div"
+to: "#method + p + div"
