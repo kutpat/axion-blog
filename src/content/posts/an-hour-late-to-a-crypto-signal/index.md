@@ -1,7 +1,7 @@
 ---
 title: "An hour late to a crypto signal: what is left of the trade"
 description: "How to work out what is left of a crypto call you saw late, and what size to use, with how far the price moved after 292 Axion calls."
-date: 2026-12-21T23:00:00Z
+date: 2026-12-22T16:44:00Z
 author: axion-team
 category: guide
 tags: [signals, risk-management, position-sizing]
@@ -137,4 +137,6 @@ The bitcoin short came back at 18:00 UTC. By then it was no longer the call
 that had been posted: at 16:37 UTC its stop had moved to $48,300, so a short
 filled at $47,993 had $307 to the stop, not $607. For the same $100 loss that
 is 0.326 BTC, about twice the size at posting, with a stop half as far away.
-The price reached the target at 22:33 UTC the next evening.
+The price reached the target at 22:33 UTC the next evening. The call's page also
+logs a first partial target at 16:37 UTC on 13 December, which is why it lists
+"Target reached" before the exit.
