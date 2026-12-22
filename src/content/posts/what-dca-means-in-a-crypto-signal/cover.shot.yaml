@@ -1,0 +1,20 @@
+# Bitcoin Wizard's long, AXN-2026-10-15-00595, posted 15:13 UTC on 15 October
+# 2026: market entry, second entry (DCA) 80,720, stop 78,924, first target 84,500.
+# https://axioncrypto.net/performance/AXN-2026-10-15-00595
+kind: chart
+symbol: BTCUSDT
+interval: 2h
+from: 2026-10-15T00:00Z
+to: 2026-10-22T12:00Z
+width: 800
+height: 450
+lines:
+  - price: 80720
+    label: Second entry
+    colour: yellow
+  - price: 84500
+    label: First target
+    colour: green
+marks:
+  - at: 2026-10-15T15:13Z
+    label: Long posted
