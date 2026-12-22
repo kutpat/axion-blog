@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title">
+  <title id="title">Axion heritage-refined folded-A mark</title>
+  <g transform="translate(-62 -18)">
+    <g id="yellow-ribbon">
+      <path fill="#CCB52C" d="M94 158h56v9H82Z" />
+      <path fill="#F6D72A" d="m94 158 11-8h35l10 8Z" />
+      <path fill="#CCB52C" d="m140 150 12-22v30l-2 9v-9Z" />
+      <path fill="#F6D72A" d="m152 128 12 18-14 21 2-9Z" />
+      <path fill="#F6D72A" d="m132 86h11l-49 72-12 9Z" />
+      <path fill="#CCB52C" d="m143 86h11l-42 64h-7l-11 8Z" />
+    </g>
+    <g id="silver-ribbon">
+      <path fill="#C8CBC5" d="M142 67h12l55 91-12 8Z" />
+      <path fill="#F6F3E9" d="m152 45 67 121-10-8-55-91Z" />
+      <path fill="#F6F3E9" d="m152 45 2 22h-12Z" />
+    </g>
+  </g>
+</svg>
