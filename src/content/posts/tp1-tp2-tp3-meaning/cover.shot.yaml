@@ -1,0 +1,25 @@
+# Pipfessor's S (Sonic) short, AXN-2026-10-22-00636, posted 06:46 UTC on
+# 22 October 2026. Targets 0.0507, 0.04725, 0.04475. Bybit's 15-minute candles
+# reach them at 23:00 on 22 October, 15:15 on 24 October and 01:45 on 29 October.
+# https://axioncrypto.net/performance/AXN-2026-10-22-00636
+kind: chart
+symbol: SUSDT
+interval: 2h
+from: 2026-10-21T06:00Z
+to: 2026-10-30T00:00Z
+width: 800
+height: 450
+lines:
+  - price: 0.0507
+    label: TP1
+    colour: green
+  - price: 0.04725
+    label: TP2
+    colour: green
+  - price: 0.04475
+    label: TP3
+    colour: green
+marks:
+  - at: 2026-10-22T06:46Z
+    label: Posted
+    side: below
