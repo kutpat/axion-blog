@@ -1,0 +1,22 @@
+# The whole trade: Triggerxbt's bitcoin short, AXN-2026-12-13-00931, posted
+# 15:10 UTC on 13 December 2026, in at market at 47,993, stop as posted
+# 48,600 (moved to 48,300 at 16:37 UTC), target 45,618.6, reached at 22:33 UTC
+# on 14 December.
+# https://axioncrypto.net/performance/AXN-2026-12-13-00931
+kind: chart
+symbol: BTCUSDT
+interval: 30m
+from: 2026-12-13T09:00Z
+to: 2026-12-15T02:00Z
+width: 800
+height: 450
+lines:
+  - price: 48600
+    label: Stop as posted
+    colour: red
+  - price: 45618.6
+    label: Target
+    colour: green
+marks:
+  - at: 2026-12-13T15:10Z
+    label: Short posted here

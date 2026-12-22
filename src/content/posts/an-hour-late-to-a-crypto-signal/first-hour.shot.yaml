@@ -1,0 +1,33 @@
+# Triggerxbt's bitcoin short in Axion's signals, AXN-2026-12-13-00931:
+# posted 15:10 UTC on 13 December 2026, in at market at 47,993 (Axion's
+# record), stop as posted 48,600.
+# https://axioncrypto.net/performance/AXN-2026-12-13-00931
+# An hour later the Bybit perpetual, the market the record uses, closed the
+# 16:10 minute at 47,808.2.
+#   entry to stop:        48,600 - 47,993   = 607
+#   late entry to stop:   48,600 - 47,808.2 = 791.8
+# No entry price was posted with the call: 47,993 is the fill on Axion's record.
+# The candles are Binance spot, which ran about $20 above the Bybit perpetual
+# in that hour (median 21, range 10 to 32). The target, 45,618.6, is far below this window and
+# is on the cover instead.
+kind: chart
+symbol: BTCUSDT
+interval: 1m
+from: 2026-12-13T14:55Z
+to: 2026-12-13T16:15Z
+lines:
+  - price: 48600
+    label: Stop
+    colour: red
+  - price: 47993
+    label: Entry on record
+    colour: white
+  - price: 47808.2
+    label: Entry an hour late
+    colour: yellow
+marks:
+  - at: 2026-12-13T15:10Z
+    label: Call posted
+  - at: 2026-12-13T16:10Z
+    label: An hour later
+    side: below
