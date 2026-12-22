@@ -1,0 +1,14 @@
+# Hourly candles from 24 to 26 December 2025. The 02:00 UTC hour on the 26th
+# had a range of 2.31% of its open; the whole of 25 December had 1.89%.
+kind: chart
+symbol: BTCUSDT
+interval: 1h
+from: 2025-12-24T00:00Z
+to: 2025-12-27T00:00Z
+marks:
+  - at: 2025-12-25T12:00Z
+    label: Christmas Day
+    side: below
+    colour: white
+  - at: 2025-12-26T02:00Z
+    label: 02:00 on the 26th
