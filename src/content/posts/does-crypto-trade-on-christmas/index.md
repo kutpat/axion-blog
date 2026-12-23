@@ -1,7 +1,7 @@
 ---
 title: "Does crypto trade on Christmas? What bitcoin did since 2017"
 description: "Crypto trades through Christmas while the stock exchanges close. Bitcoin's range and volume on every 25 December since 2017, and what expires that morning."
-date: 2026-12-22T21:05:00Z
+date: 2026-12-23T12:13:00Z
 author: axion-team
 category: news
 tags: [bitcoin, market-hours, volatility]
@@ -28,7 +28,7 @@ sources:
     read: 2026-12-22
   - title: "Deribit: open interest of every listed bitcoin option"
     url: https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option
-    read: 2026-12-22
+    read: 2026-12-23
   - title: "Deribit: the contract that expired at 08:00 UTC on 25 December 2020"
     url: https://history.deribit.com/api/v2/public/get_instrument?instrument_name=BTC-25DEC20
     read: 2026-12-22
@@ -87,10 +87,10 @@ range of 2.3%, wider than the whole of Christmas Day.
 
 ## The biggest options expiry lands on Christmas morning
 
-Bitcoin options covering about 196,600 BTC expire on Deribit at 08:00 UTC on Friday 25
-December. That was the count at 20:42 UTC on 22 December: 41% of all the bitcoin
-options open there, more than on any other date, and worth about $9.2 billion at
-Deribit's index price of $46,619.
+Bitcoin options covering about 195,800 BTC expire on Deribit at 08:00 UTC on Friday 25
+December. That was the count at 12:12 UTC on 23 December: 40% of all the bitcoin
+options open there, more than on any other date, and worth about $9.3 billion at
+Deribit's index price of $47,285.
 
 The year-end expiry last fell on Christmas Day in 2020. Bitcoin had a range of 5.7%
 that day on a third more volume than usual. It was also in the middle of a rally: from
