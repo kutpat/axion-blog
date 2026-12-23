@@ -1,0 +1,13 @@
+# Bitcoin over Christmas 2025, two-hour candles, for the cover. Christmas Day's
+# range on Binance was 1.9% of the open.
+kind: chart
+symbol: BTCUSDT
+interval: 2h
+from: 2025-12-21T00:00Z
+to: 2025-12-29T00:00Z
+width: 800
+height: 450
+marks:
+  - at: 2025-12-25T10:00Z
+    label: Christmas Day
+    side: below
