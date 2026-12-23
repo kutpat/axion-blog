@@ -1,0 +1,25 @@
+# The same call. On Bybit's 15-minute candles the first target is reached at
+# 15:00 UTC on 4 November, the price is back at the entry in the 14:45 candle on
+# 5 November (the record closes the call at 14:57) and reaches the first stop in
+# the 21:45 candle on 8 November. Highest price between the two: 78,331.4 on
+# one-minute candles. The stop needed a four-hour close below 74,758; the first came
+# at 08:00 UTC on 9 November, at 73,837.1.
+# https://axioncrypto.net/performance/AXN-2026-11-04-00703
+kind: chart
+symbol: BTCUSDT
+interval: 2h
+from: 2026-11-03T06:00Z
+to: 2026-11-09T12:00Z
+lines:
+  - price: 79800
+    label: First target
+    colour: green
+  - price: 78010.7
+    label: Entry
+    colour: white
+  - price: 74758
+    label: Stop as posted
+    colour: red
+marks:
+  - at: 2026-11-04T15:26Z
+    label: Stop to entry
