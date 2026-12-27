@@ -1,0 +1,21 @@
+# The same call with its stop. Bybit's 15-minute candles reach the second
+# entry at 20:15 UTC on 18 October and the first target at 14:45 on 21 October.
+# https://axioncrypto.net/performance/AXN-2026-10-15-00595
+kind: chart
+symbol: BTCUSDT
+interval: 2h
+from: 2026-10-14T18:00Z
+to: 2026-10-22T00:00Z
+lines:
+  - price: 84500
+    label: First target
+    colour: green
+  - price: 80720
+    label: Second entry
+    colour: yellow
+  - price: 78924
+    label: Stop
+    colour: red
+marks:
+  - at: 2026-10-15T15:13Z
+    label: First entry
