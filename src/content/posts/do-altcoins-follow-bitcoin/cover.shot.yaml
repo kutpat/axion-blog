@@ -1,0 +1,8 @@
+# Bitcoin around 14 November 2026: -6.1% on the UTC day (Bybit perpetual).
+kind: chart
+symbol: BTCUSDT
+interval: 1h
+from: 2026-11-13T00:00Z
+to: 2026-11-15T12:00Z
+width: 800
+height: 450
