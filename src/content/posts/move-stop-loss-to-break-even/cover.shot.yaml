@@ -1,0 +1,20 @@
+# Bitcoin Wizard's long, AXN-2026-11-04-00703: entry on record 78,010.7, stop as
+# posted 74,758, first target 79,800. Stop moved to the entry at 15:26 UTC on
+# 4 November 2026. https://axioncrypto.net/performance/AXN-2026-11-04-00703
+kind: chart
+symbol: BTCUSDT
+interval: 2h
+from: 2026-11-03T00:00Z
+to: 2026-11-09T12:00Z
+width: 800
+height: 450
+lines:
+  - price: 78010.7
+    label: Entry
+    colour: white
+  - price: 74758
+    label: First stop
+    colour: red
+marks:
+  - at: 2026-11-04T15:26Z
+    label: Stop moved to entry
