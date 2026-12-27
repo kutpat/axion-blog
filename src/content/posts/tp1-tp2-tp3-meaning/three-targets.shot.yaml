@@ -1,0 +1,25 @@
+# The same call with its stop as posted, 0.0576. Entry on Axion's record 0.05314.
+# Distances in units of entry to stop (0.00446): 0.55, 1.32 and 1.88.
+# https://axioncrypto.net/performance/AXN-2026-10-22-00636
+kind: chart
+symbol: SUSDT
+interval: 2h
+from: 2026-10-21T10:00Z
+to: 2026-10-29T12:00Z
+lines:
+  - price: 0.0576
+    label: Stop
+    colour: red
+  - price: 0.0507
+    label: TP1
+    colour: green
+  - price: 0.04725
+    label: TP2
+    colour: green
+  - price: 0.04475
+    label: TP3
+    colour: green
+marks:
+  - at: 2026-10-22T06:46Z
+    label: Posted
+    side: below
