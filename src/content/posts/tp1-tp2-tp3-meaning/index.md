@@ -1,7 +1,7 @@
 ---
 title: "TP1, TP2, TP3: what the targets in a crypto signal mean"
-description: "What TP1, TP2 and TP3 stand for, what closing at each one pays, and how far away the targets sat on 199 Axion calls with three or more."
-date: 2026-12-22T21:05:00Z
+description: "What TP1, TP2 and TP3 stand for, what closing at each one pays, and how far away the targets sat on 200 Axion calls with three or more."
+date: 2026-12-27T01:32:00Z
 author: axion-team
 category: guide
 tags: [signals, take-profit, risk-management]
@@ -13,10 +13,10 @@ sources:
     read: 2026-12-22
   - title: "Axion: the public ledger, every closed call with its entry and stop (CSV)"
     url: https://axioncrypto.net/performance/ledger.csv?window_days=120
-    read: 2026-12-22
+    read: 2026-12-27
   - title: "Axion transparency repository: each call's entries, stop and targets as first recorded"
     url: https://github.com/kutpat/axion-transparency
-    read: 2026-12-22
+    read: 2026-12-27
   - title: Bybit SUSDT perpetual 15-minute candles, 22 to 29 October 2026 (when each target was reached)
     url: https://api.bybit.com/v5/market/kline?category=linear&symbol=SUSDT&interval=15&start=1792651500000&end=1793246400000&limit=1000
     read: 2026-12-22
@@ -66,7 +66,7 @@ instead of +$30.
 
 ## How far away the targets sit
 
-Of the 442 Axion calls that closed between 23 September and 21 December 2026, 199 were
+Of the 443 Axion calls that closed between 23 September and 21 December 2026, 200 were
 posted with a stop and at least three targets. The most on any call was six. We
 measured how far each target sat from the entry, in units of the distance from entry
 to stop, and took the median:
@@ -75,9 +75,9 @@ to stop, and took the median:
 | --- | ---: |
 | TP1 | 0.96 |
 | TP2 | 1.81 |
-| TP3 | 3.04 |
+| TP3 | 3.05 |
 
-The middle half of the TP1s ran from 0.43 to 1.25 stops. At the median, closing
+The middle half of the TP1s ran from 0.43 to 1.26 stops. At the median, closing
 everything there risks a dollar to make about 96 cents, and that needs more than half
 the trades to work, before fees. The further targets are where a trade earns more than
 it risked, which is the reason to leave something open for them.
